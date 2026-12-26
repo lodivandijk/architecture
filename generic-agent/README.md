@@ -1,0 +1,23 @@
+# Generic agent
+
+**In development · 26 December 2026**
+
+How can one implementation support an ongoing conversation, a short investigation and a software build? Each run receives a definition, a place to work and a limited set of tools. Another agent can write that definition.
+
+## Reading order
+
+1. [Architecture](architecture.md) and [design principles](design-principles.md) explain the system and its influences.
+2. [ADR-001](decisions/ADR-001-generic-agent.md) records the decision to share one implementation.
+3. [Generic agent](components/generic-agent.md), [lifecycle](components/lifecycle.md) and [agent creation](interactions/agent-creation.md) describe how work starts, progresses and ends.
+4. [Context manager](components/context-manager.md) and [memory](components/memory.md) explore what the model sees and what the agent retains.
+5. [Data investigation](examples/data-investigation.md) follows one assignment. [Graph integration](graphs/graph-integration.md) shows how to evaluate it.
+
+## How to evolve the design
+
+Use stable, lower-case filenames with hyphens and relative links. Update the relevant component when its behaviour changes. Give a new responsibility its own page when it needs an independent contract or example. Document cross-agent behaviour under interactions. Record consequential choices, alternatives and review conditions in numbered decisions.
+
+For each feature, capture purpose, behaviour, contracts, an example, failure handling, observable evidence, acceptance criteria and open questions where relevant. Update the reading order and affected diagrams together. Check links, Mermaid and JSON examples before one coherent Git commit per feature or design milestone. Git holds the revision history.
+
+**Exploratory** means alternatives remain open. **In development** means the direction is established and details are evolving. **Agreed** means the design is ready to guide implementation. **Implemented** requires a reference to working software. Examples here illustrate design proposals.
+
+The next open question is how much structure the working notebook needs.

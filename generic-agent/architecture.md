@@ -1,0 +1,72 @@
+# Generic agent architecture
+
+**In development · 26 December 2026**
+
+A platform starts a User Agent with a chat interface and persistent session state. A user supplies an objective. The agent can call tools directly or delegate a bounded question to another instance of the same [generic agent](components/generic-agent.md). Each instance has its own working memory and context.
+
+## One agent
+
+```mermaid
+flowchart TB
+    subgraph Agent["Generic agent · Spring reference design"]
+        Skill[Skill and objective] --> Context[Context manager]
+        Memory[Working memory] <--> Context
+        Context --> Loop[Execution loop]
+        Loop --> Access[Permitted tools]
+        Access --> Memory
+    end
+    Loop <--> Model[LLM]
+    Access <--> External[External action or data source]
+```
+
+The model chooses a next action from the capabilities it sees. The harness checks the request, executes it, stores the observation and prepares another call. The host can serve several runs. A separate process or container is an execution choice when a task needs isolation or a particular toolchain.
+
+## A user commissions a build
+
+```mermaid
+flowchart TB
+    Chat[Chat UI] --> User
+    subgraph U["User Agent · persistent session"]
+        User[Context and execution loop] --> Delegate[Agent tool]
+        User --> Read[Data tool]
+    end
+    Read --> Store[(Snowflake)]
+    User <--> Model[LLM]
+    Delegate -->|Assignment| Build
+    subgraph B["Build Agent · task lifetime"]
+        Build[Build skill and execution loop] --> Data[Development schema tool]
+        Build --> Git[Repository tool]
+        Build --> Test[Build and test tool]
+    end
+    Build <--> Model
+    Data --> Store
+    Git --> Repo[Authorised GitHub repository]
+    Test --> Host[Isolated build host]
+    Build -->|Result and evidence| Delegate
+```
+
+For a daily client index, the User Agent can clarify the requirement and inspect accessible metadata. In a chat configured for read-only planning, pressing Start authorises the agreed build scope. The Build Agent receives the specification, development schema, repository scope and test environment. It returns change references and test evidence. Deployment requires its own authority.
+
+## A data investigation using Python
+
+```mermaid
+flowchart TB
+    subgraph D["Data Agent"]
+        S[Investigation skill] --> C[Context manager]
+        C <--> M[(Run memory)]
+        C --> L[Execution loop]
+        L --> T[Permitted tools]
+        T --> M
+    end
+    L <--> Model[LLM]
+    T --> SQL[(Snowflake)]
+    T --> Python[Python environment]
+```
+
+The reference harness runs in Java with Spring AI. It can give Python a file reference and receive grouped records. If Python also owns subsequent model calls, tool dispatch and completion, it hosts the agent loop itself. That would require a compatible implementation of the run contract. A Python analysis alone only requires an execution tool.
+
+## When work enters Git
+
+Keep the exact one-off query or script, inputs and evidence with the run under the relevant retention policy. When future callers depend on a parser, query, skill or rule, define its contract, test it and release a version from Git. Record the version used on each run. A scheduled index refresh can then execute ordinary software. An agent can investigate exceptions.
+
+See [agent creation](interactions/agent-creation.md) and the [worked investigation](examples/data-investigation.md).
