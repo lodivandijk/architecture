@@ -1,6 +1,6 @@
 # Graph integration
 
-**In development · 26 December 2026**
+**In development · 27 December 2026**
 
 Apply the [v0.3 framework](../../agent_design_evaluation_framework_v0.3.md) incrementally. The first three graphs describe design intent. Runtime events supply the fourth. Evaluation independently checks observed behaviour against expectations.
 
@@ -31,3 +31,9 @@ A proposed event envelope carries event ID, run ID, parent run ID, causation ID,
 If the investigator labels every repeated ID a duplicate, check whether the rule existed at the selected snapshot, whether access was granted, whether the agent discovered and retrieved it, and whether the relevant passage reached the deciding call. Compare any summary with its source. If the rule was present, test interpretation and result validation separately.
 
 Replaying context selection from fixed observations can isolate a retrieval regression. A change to the source query also needs a test from the source boundary. Compare repeated runs for variable model behaviour. See the [investigation](../examples/data-investigation.md).
+
+## Tool and context evidence
+
+Record the effective tool descriptions and contracts presented on each call, the notebook revision, requested selections and the ordered source versions actually included. Distinguish explicit reads from automatic resolution. Connect both to their result or omission reason.
+
+For [external providers](../components/tools.md), record the logical provider, protocol revision, deployment version where available, contract and guide revisions or fingerprints, provider request ID and authorised result reference. Mark unavailable telemetry as unknown. Attribute costs once when a parent aggregates child usage. Compare a failed run with a passing run for changes in guidance, selection, software and business evidence independently.

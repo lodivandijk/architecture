@@ -1,6 +1,6 @@
 # Generic agent
 
-**In development · 26 December 2026**
+**In development · 27 December 2026**
 
 How can one implementation support an ongoing conversation, a short investigation and a software build? Each run receives a definition, a place to work and a limited set of tools. Another agent can write that definition.
 
@@ -20,4 +20,6 @@ For each feature, capture purpose, behaviour, contracts, an example, failure han
 
 **Exploratory** means alternatives remain open. **In development** means the direction is established and details are evolving. **Agreed** means the design is ready to guide implementation. **Implemented** requires a reference to working software. Examples here illustrate design proposals.
 
-The next open question is how much structure the working notebook needs.
+## Current discussion
+
+The [notebook](components/memory.md) controls which sources stay visible after recent history rolls off. Compare the [six-call walkthrough](../blogs/what-the-agent-sees.md) with the [external tools proposal](components/tools.md). Should business knowledge and capability discovery share a graph?
