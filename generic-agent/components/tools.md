@@ -18,6 +18,10 @@ flowchart TB
     Snow --> Cortex[Cortex Agent]
 ```
 
+## Connecting providers
+
+The [connection registry](connections.md) holds provider configuration. The tool registry maps each logical operation to its provider. Both local and remote operations follow the same run-level authorisation and evidence path.
+
 ## From assignment to invocation
 
 A parent requests logical capabilities. The following names and configuration are illustrative platform conventions.

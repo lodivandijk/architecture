@@ -34,6 +34,10 @@ sequenceDiagram
 
 The parent can check status, wait, supply additional information or cancel. Repeating a creation request with the same parent and request ID returns the existing run. A changed payload under that ID is a conflict. When shared limits are configured, reserve child budgets atomically so parallel delegation cannot overspend the parent allocation.
 
+## Requesting tool groups
+
+A parent can propose named groups alongside individual tools. Resolve groups into explicit operations and record the effective set with the run. A group change must never silently expand a running child's access. See the [registry example](../components/connections.md).
+
 ## Acceptance
 
 Check that two concurrent submissions produce one child, a child cannot expand its authority by changing instructions, and unresolved findings reach the parent. The [worked example](../examples/data-investigation.md) illustrates the result.

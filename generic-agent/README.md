@@ -23,3 +23,5 @@ For each feature, capture purpose, behaviour, contracts, an example, failure han
 ## Current discussion
 
 The [notebook](components/memory.md) controls which sources stay visible after recent history rolls off. Compare the [six-call walkthrough](../blogs/what-the-agent-sees.md) with the [external tools proposal](components/tools.md). Should business knowledge and capability discovery share a graph?
+
+See [Connections and tool registries](components/connections.md) for a worked example of assigning tools to a child. The choice between shared and isolated agent processes remains open.
