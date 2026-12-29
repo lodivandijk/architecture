@@ -1,8 +1,22 @@
 # Generic agent architecture
 
-**In development · 26 December 2026**
+**In development · 29 December 2026**
 
 A platform starts a User Agent with a chat interface and persistent session state. A user supplies an objective. The agent can call tools directly or delegate a bounded question to another instance of the same [generic agent](components/generic-agent.md). Each instance has its own working memory and context.
+
+## Process ownership
+
+The first implementation uses one versioned Java application with Spring Boot and Spring AI. Each instance owns its lifecycle and manages its immediate children. The platform starts the root. Shared storage connects events across the hierarchy. See [ADR-002](decisions/ADR-002-agent-processes.md).
+
+```mermaid
+flowchart TB
+    User[User Agent] -->|Owns| Build[Build Agent]
+    User -->|Owns| Data[Data Agent]
+    Build -->|Owns| Test[Test Agent]
+    Build -->|Owns| App[Application Agent]
+```
+
+The Build Agent integrates the test and application results before reporting to the User Agent. Each arrow represents a durable responsibility that survives a process restart.
 
 ## One agent
 
@@ -19,7 +33,7 @@ flowchart TB
     Access <--> External[External action or data source]
 ```
 
-The model chooses a next action from the capabilities it sees. The harness checks the request, executes it, stores the observation and prepares another call. The host can serve several runs. A separate process or container is an execution choice when a task needs isolation or a particular toolchain.
+The model chooses a next action from the capabilities it sees. The harness checks the request, executes it, stores the observation and prepares another call. Each active agent runs in its own process. A host can run several such processes.
 
 ## A user commissions a build
 

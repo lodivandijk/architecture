@@ -1,11 +1,13 @@
 # Generic agent
 
-**In development · 26 December 2026**
+**In development · 29 December 2026**
 
-The agent advances one assignment through repeated model calls. Every role uses the same seven responsibilities.
+The agent advances one assignment through repeated model calls. Every role uses the same responsibilities.
 
 | Component | Responsibility |
 |---|---|
+| Agent manager | Commission and monitor immediate children within delegated authority |
+| Connection registry | Resolve the process's authorised provider connections |
 | Lifecycle manager | Own state transitions, cancellation, budgets and recovery |
 | Skill | Supply expertise and reusable guidance for the objective |
 | Context manager | Assemble each model request |
@@ -13,6 +15,10 @@ The agent advances one assignment through repeated model calls. Every role uses 
 | Tool registry | Resolve permitted capabilities and their input contracts |
 | Working memory | Retain observations, references and revisable notes |
 | Event publisher | Publish durable transitions and causal references |
+
+## First implementation
+
+Spring Boot hosts one logical agent per process. Spring AI supplies model clients, message representations and tool callbacks. The generic runtime owns context selection, notebook revisions, event publication and the decision to resume execution. Keep persisted definitions, messages and results independent of Java classes and framework session objects.
 
 ## Run contract
 

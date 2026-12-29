@@ -1,6 +1,6 @@
 # Creating an agent
 
-**In development · 27 December 2026**
+**In development · 29 December 2026**
 
 A parent calls the agent tool when it can assign a bounded question. The tool accepts a proposed definition. The platform assigns identity and parentage, validates the request and persists the effective definition before dispatch.
 
@@ -22,7 +22,7 @@ The example uses a reusable skill. A parent can also supply task-specific instru
 ```mermaid
 sequenceDiagram
     participant P as Parent
-    participant H as Harness
+    participant H as Parent Agent Manager
     participant C as Child
     P->>H: Create with assignment and request ID
     H->>H: Resolve permissions and applicable limits
@@ -33,6 +33,14 @@ sequenceDiagram
 ```
 
 The parent can check status, wait, supply additional information or cancel. Repeating a creation request with the same parent and request ID returns the existing run. A changed payload under that ID is a conflict. When shared limits are configured, reserve child budgets atomically so parallel delegation cannot overspend the parent allocation.
+
+## Ownership and launch
+
+Every generic process contains an Agent Manager. The model chooses whether to delegate and proposes the assignment. The immediate parent's manager validates it, persists the child relationship and requests a launch from an authorised execution host. A root process starts through platform bootstrap. Each generation repeats the same pattern.
+
+The host starts, reports on and stops processes. Its launch request should identify the approved runtime, logical child and launch attempt. Reconcile an uncertain launch by request ID before retrying. The child loads its own scoped definition and opens its own connections. The parent's durable child register links child ID, host, current attempt, status and result reference.
+
+Candidate internal tools include agent.create, agent.list, agent.status, agent.message, agent.wait, agent.result and agent.cancel. Check ownership on every operation. The parent evaluates the returned evidence against the assignment. See [waiting and recovery](../components/lifecycle.md).
 
 ## Requesting tool groups
 

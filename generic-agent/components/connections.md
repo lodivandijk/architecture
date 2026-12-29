@@ -1,6 +1,6 @@
 # Connecting tools to a generic agent
 
-**Proposed · 27 December 2026**
+**Proposed · 29 December 2026**
 
 A parent commissioning a duplicate-client investigation can ask for business definitions and client lookups. The platform maps those capabilities to approved operations. The same assignment can work across environments with different endpoints.
 
@@ -115,7 +115,7 @@ Keep reviewed provider definitions, authentication profile references, group mem
 
 ## Deployment choice and evaluation
 
-A shared Spring process could host many agent instances and reuse clients. Separate processes could isolate workspaces and local tools at the cost of additional startup and connection management. Keep both options open. Compare startup time, connection count and recovery after worker failure using the same assignment.
+[ADR-002](../decisions/ADR-002-agent-processes.md) selects independent processes. Each process builds its own registries from the approved catalogue and effective assignment. Re-establish identity and permissions on recovery. Measure cold startup, idle memory, connection counts and recovery time across hosts.
 
 Test two users with different access, a narrower child, revocation after discovery, an unavailable provider and a changed input schema. Verify both the definitions shown to the model and the actual execution decision.
 
