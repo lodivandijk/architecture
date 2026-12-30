@@ -4,6 +4,8 @@
 
 How can one implementation support an ongoing conversation, a short investigation and a software build? Each run receives a definition, a place to work and a limited set of tools. Another agent can write that definition.
 
+[Browse all 82 Mermaid diagrams](diagrams/README.md) by topic, including the design alternatives.
+
 ## Reading order
 
 1. [Architecture](architecture.md) and [design principles](design-principles.md) explain the system and its influences.
