@@ -1,12 +1,12 @@
 # Generic agent architecture
 
-**In development · 29 December 2026**
+**In development · 30 December 2026**
 
-A platform starts a User Agent with a chat interface and persistent session state. A user supplies an objective. The agent can call tools directly or delegate a bounded question to another instance of the same [generic agent](components/generic-agent.md). Each instance has its own working memory and context.
+A chat application can start a User Agent on demand and restore its session from storage. A user supplies an objective. The agent can call tools directly or delegate a bounded question to another instance of the same [generic agent](components/generic-agent.md). Each instance has its own working memory and context.
 
 ## Process ownership
 
-The first implementation uses one versioned Java application with Spring Boot and Spring AI. Each instance owns its lifecycle and manages its immediate children. The platform starts the root. Shared storage connects events across the hierarchy. See [ADR-002](decisions/ADR-002-agent-processes.md).
+The first implementation uses one versioned Java application with Spring Boot and Spring AI. Each instance owns its lifecycle and manages its immediate children. A user, application or scheduled job launches the root using the same executable as its children. Shared storage connects events across the hierarchy. See [ADR-002](decisions/ADR-002-agent-processes.md).
 
 ```mermaid
 flowchart TB
@@ -17,6 +17,10 @@ flowchart TB
 ```
 
 The Build Agent integrates the test and application results before reporting to the User Agent. Each arrow represents a durable responsibility that survives a process restart.
+
+## Distribution
+
+Every role runs from a single versioned executable JAR with external configuration and persistent state. The last agent can exit when the assignment ends. A future invocation can restore a session without a resident agent service. The agent process, model inference and tool execution can each run on a different machine. See [ADR-003](decisions/ADR-003-runtime-distribution.md) and [host configuration](components/execution-hosts.md).
 
 ## One agent
 

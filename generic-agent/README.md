@@ -1,6 +1,6 @@
 # Generic agent
 
-**In development · 29 December 2026**
+**In development · 30 December 2026**
 
 How can one implementation support an ongoing conversation, a short investigation and a software build? Each run receives a definition, a place to work and a limited set of tools. Another agent can write that definition.
 
@@ -24,4 +24,4 @@ For each feature, capture purpose, behaviour, contracts, an example, failure han
 
 The [notebook](components/memory.md) controls which sources stay visible after recent history rolls off. Compare the [six-call walkthrough](../blogs/what-the-agent-sees.md) with the [external tools proposal](components/tools.md). Should business knowledge and capability discovery share a graph?
 
-See [Connections and tool registries](components/connections.md) for a worked example of assigning tools to a child. [ADR-002](decisions/ADR-002-agent-processes.md) records the initial Java deployment and parent ownership model. The next open question is how execution hosts advertise capacity and accept launch requests.
+See [Connections and tool registries](components/connections.md) for a worked example of assigning tools to a child. [ADR-002](decisions/ADR-002-agent-processes.md) records the initial Java deployment and parent ownership model. [ADR-003](decisions/ADR-003-runtime-distribution.md) defines the single-JAR distribution. [Execution hosts](components/execution-hosts.md) covers Git configuration, launch options and recovery. Whether hosts preinstall the JAR or fetch an approved release on demand remains open.

@@ -20,4 +20,4 @@ Measure startup to first model call, idle memory, connection count and resume la
 
 ## Open infrastructure decisions
 
-Host discovery, launch transport, packaging, process supervision and event delivery remain open. A host supplies compute. The parent retains responsibility for the outcome. See [agent creation](../interactions/agent-creation.md) and [lifecycle](../components/lifecycle.md).
+[ADR-003](ADR-003-runtime-distribution.md) settles packaging and on-demand bootstrap. Host selection, launch transport, supervision and event delivery remain implementation choices. A host supplies compute. The parent retains responsibility for the outcome. See [agent creation](../interactions/agent-creation.md) and [lifecycle](../components/lifecycle.md).
