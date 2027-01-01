@@ -1,6 +1,6 @@
 # Tools and external capabilities
 
-**Exploratory · 27 December 2026**
+**Exploratory · 1 January 2027**
 
 The generic agent needs to discover what a tool does, how to call it and how to interpret its result. The team maintaining a business catalogue can own its storage, search and release process independently. This proposal uses MCP as the preferred external interface alongside internal tools and API adapters.
 
@@ -17,6 +17,23 @@ flowchart TB
     MCP --> Snow[Snowflake managed MCP]
     Snow --> Cortex[Cortex Agent]
 ```
+
+## Engineering a new workflow
+
+[ADR-005](../decisions/ADR-005-tools-and-business-context.md) establishes engineering ownership of tools and access. Engineers refine tools and skills as business workflows evolve. Start with the required outcome and identify which part of the current implementation prevents it.
+
+| Finding | Engineering response |
+|---|---|
+| Existing tools and knowledge suffice | Reuse them and add the question to the evaluation suite. |
+| The agent chooses the wrong method | Improve skill guidance and test tool selection. |
+| The meaning of a business term is missing | Ask the domain owner for evidence and make the approved reference discoverable. |
+| An operation exists but access is missing | Review the requested scope separately. Keep the denial in effect unless authorised. |
+| A reusable operation is missing | Define a narrow contract, implement it and test successful and denied calls. |
+| A workflow needs a guaranteed transactional outcome | Provide a process-specific operation that enforces the invariant. |
+
+For example, a generic query tool could filter clients by an approved review rule. A domain tool could restrict the query to the caller's portfolio. A dedicated open-review operation could check eligibility and prevent duplicate cases in one transaction. Reuse the implementation where possible and grant only the operations and data required for the assignment.
+
+Record capability gaps with the objective, available operations, applicable scope and evidence of failure. Never treat a denied operation as permission to seek the same data through a broader route. Retest representative assignments after changing tools, skills or grants.
 
 ## Connecting providers
 

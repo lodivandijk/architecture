@@ -27,6 +27,12 @@ flowchart TB
     Retrieval --> State
 ```
 
+## Optional business knowledge
+
+The context manager uses the same assembly path for a skill reference, an authorised business rule lookup or another tool result. It does not open a dedicated connection to a business context database. A skill can explain when to consult a catalogue and how to check the returned rule. The tool registry supplies the available operations.
+
+Keep the source and revision with selected evidence. Distinguish an unavailable lookup from an empty result. If a current rule is essential, surface the gap when the available material cannot establish it. See [ADR-005](../decisions/ADR-005-tools-and-business-context.md).
+
 ## Assembly proposal
 
 1. Resolve the [run snapshot](skills-and-assignments.md#resolving-a-run), current state and authorised tools. Keep skill recommendations distinct from callable tool definitions. Reserve space for a response and any required protocol messages.

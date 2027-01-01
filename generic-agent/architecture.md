@@ -8,6 +8,10 @@ A chat application can start a User Agent on demand and restore its session from
 
 [Skills, definitions and assignments](components/skills-and-assignments.md) describe how the runtime specialises a role. An engineer or parent composes a definition from versioned skills and embedded execution settings. The assignment supplies the objective. Tool executors enforce authority independently of skill guidance. [ADR-004](decisions/ADR-004-skills-and-assignments.md) defers shared execution profiles.
 
+## Tools and business knowledge
+
+Engineers develop reusable tools and skills, adding process-specific controls when needed. A business context service can supply domain knowledge through authorised tools. The same runtime also works with skill references alone. [ADR-005](decisions/ADR-005-tools-and-business-context.md) defines this boundary and the [tool design](components/tools.md) describes how to address capability gaps.
+
 ## Process ownership
 
 The first implementation uses one versioned Java application with Spring Boot and Spring AI. Each instance owns its lifecycle and manages its immediate children. A user, application or scheduled job launches the root using the same executable as its children. Shared storage connects events across the hierarchy. See [ADR-002](decisions/ADR-002-agent-processes.md).
