@@ -1,10 +1,10 @@
 # Lifecycle
 
-**In development · 30 December 2026**
+**In development · 1 January 2027**
 
 A logical run can span several process attempts. Track the process separately through Starting, Running, Stopping and Terminated. The diagram describes the logical run. A parent waiting for a child normally has a running process and a waiting run.
 
-Persist the definition reference, state revision, pending operation, memory pointers, child IDs, wait condition and any configured deadline or budget outside the process.
+Persist the [run snapshot](skills-and-assignments.md#resolving-a-run) reference, assignment revision, state revision, pending operation, memory pointers, child IDs, wait condition and any configured deadline or budget outside the process.
 
 ```mermaid
 stateDiagram-v2

@@ -1,6 +1,6 @@
 # Generic agent
 
-**In development · 30 December 2026**
+**In development · 1 January 2027**
 
 How can one implementation support an ongoing conversation, a short investigation and a software build? Each run receives a definition, a place to work and a limited set of tools. Another agent can write that definition.
 
@@ -10,9 +10,10 @@ How can one implementation support an ongoing conversation, a short investigatio
 
 1. [Architecture](architecture.md) and [design principles](design-principles.md) explain the system and its influences.
 2. [ADR-001](decisions/ADR-001-generic-agent.md) records the decision to share one implementation.
-3. [Generic agent](components/generic-agent.md), [lifecycle](components/lifecycle.md) and [agent creation](interactions/agent-creation.md) describe how work starts, progresses and ends.
-4. [Context manager](components/context-manager.md) and [memory](components/memory.md) explore what the model sees and what the agent retains.
-5. [Data investigation](examples/data-investigation.md) follows one assignment. [Graph integration](graphs/graph-integration.md) shows how to evaluate it.
+3. [ADR-004](decisions/ADR-004-skills-and-assignments.md) separates reusable skills and definitions from individual assignments. [Contracts and examples](components/skills-and-assignments.md) cover tool authority, persistence and interactive execution.
+4. [Generic agent](components/generic-agent.md), [lifecycle](components/lifecycle.md) and [agent creation](interactions/agent-creation.md) describe how work starts, progresses and ends.
+5. [Context manager](components/context-manager.md) and [memory](components/memory.md) explore what the model sees and what the agent retains.
+6. [Data investigation](examples/data-investigation.md) follows one assignment. [Graph integration](graphs/graph-integration.md) shows how to evaluate it.
 
 ## How to evolve the design
 

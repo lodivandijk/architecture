@@ -1,6 +1,6 @@
 # Context manager
 
-**In development · 27 December 2026**
+**In development · 1 January 2027**
 
 Memory can hold an entire investigation. Each inference sees the information assembled for that call. The context manager must make selection observable so we can diagnose missing or misleading evidence.
 
@@ -29,7 +29,7 @@ flowchart TB
 
 ## Assembly proposal
 
-1. Resolve the effective definition, current state and authorised tools. Reserve space for a response and any required protocol messages.
+1. Resolve the [run snapshot](skills-and-assignments.md#resolving-a-run), current state and authorised tools. Keep skill recommendations distinct from callable tool definitions. Reserve space for a response and any required protocol messages.
 2. Include the objective, acceptance criteria and constraints. Include the latest complete exchange and pending obligations. Handle a mandatory set that exceeds capacity explicitly.
 3. Load the latest notebook and resolve each selection through the authorised read operation in the [tool registry](tools.md). Provide a searchable inventory of other material. Indicate omissions and truncation.
 4. Record ordered references, revisions, selection policy and token counts alongside the call. Keep the original evidence retrievable within retention limits.

@@ -1,19 +1,27 @@
 # Creating an agent
 
-**In development · 29 December 2026**
+**In development · 1 January 2027**
 
-A parent calls the agent tool when it can assign a bounded question. The tool accepts a proposed definition. The platform assigns identity and parentage, validates the request and persists the effective definition before dispatch.
+A parent calls the agent tool when it can assign a bounded question. The tool accepts a reusable definition reference or an inline definition together with an assignment. The platform assigns identity and parentage, validates access and persists the resolved run snapshot before dispatch. See [ADR-004](../decisions/ADR-004-skills-and-assignments.md) and the [launch contract](../components/skills-and-assignments.md#assignment-and-delegation).
 
 ```json
 {
-  "skill": "data-investigation@1",
-  "objective": "Explain repeated identifiers in the client index",
-  "inputs": ["snapshot-42", "current-record-rule-v3"],
-  "successCriteria": ["Classify every repeated identifier with evidence or mark it unresolved"],
-  "tools": ["schema.describe", "query.read", "python.execute"],
-  "environment": "data-analysis",
-  "model": "reasoning",
-  "outputContract": "investigation-result-v1"
+  "requestId": "investigate-42",
+  "definition": {
+    "definitionId": "data-investigation-agent",
+    "version": "1.0.0",
+    "skills": ["data-investigation@1.0.0"],
+    "execution": {"mode": "assignment", "host": "data-analysis", "model": "reasoning"}
+  },
+  "assignment": {
+    "assignmentId": "client-index-42",
+    "revision": 1,
+    "objective": "Explain repeated identifiers in the client index",
+    "inputs": ["snapshot-42", "current-record-rule-v3"],
+    "successCriteria": ["Classify every repeated identifier with evidence or mark it unresolved"],
+    "deliverables": ["investigation-result-v1"]
+  },
+  "tools": ["schema.describe", "query.read", "python.execute"]
 }
 ```
 

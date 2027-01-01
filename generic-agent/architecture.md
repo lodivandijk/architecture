@@ -1,8 +1,12 @@
 # Generic agent architecture
 
-**In development · 30 December 2026**
+**In development · 1 January 2027**
 
 A chat application can start a User Agent on demand and restore its session from storage. A user supplies an objective. The agent can call tools directly or delegate a bounded question to another instance of the same [generic agent](components/generic-agent.md). Each instance has its own working memory and context.
+
+## Run inputs
+
+[Skills, definitions and assignments](components/skills-and-assignments.md) describe how the runtime specialises a role. An engineer or parent composes a definition from versioned skills and embedded execution settings. The assignment supplies the objective. Tool executors enforce authority independently of skill guidance. [ADR-004](decisions/ADR-004-skills-and-assignments.md) defers shared execution profiles.
 
 ## Process ownership
 

@@ -1,6 +1,6 @@
 # Connecting tools to a generic agent
 
-**Proposed · 29 December 2026**
+**Proposed · 1 January 2027**
 
 A parent commissioning a duplicate-client investigation can ask for business definitions and client lookups. The platform maps those capabilities to approved operations. The same assignment can work across environments with different endpoints.
 
@@ -95,8 +95,10 @@ Keep the provider identifier, original operation, guidance, input and output con
 
 ```json
 {
-  "skill": "data-investigation",
-  "objective": "Check whether client C002 violates the current-record rule.",
+  "definition": "data-investigation-agent@1.0.0",
+  "assignment": {
+    "objective": "Check whether client C002 violates the current-record rule."
+  },
   "toolGroups": ["business-knowledge", "client-investigation"]
 }
 ```

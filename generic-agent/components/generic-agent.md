@@ -1,6 +1,6 @@
 # Generic agent
 
-**In development · 29 December 2026**
+**In development · 1 January 2027**
 
 The agent advances one assignment through repeated model calls. Every role uses the same responsibilities.
 
@@ -22,7 +22,9 @@ Spring Boot hosts one logical agent per process. Spring AI supplies model client
 
 ## Run contract
 
-AgentDefinition is an immutable snapshot of the assignment, skill, inputs, effective permissions, model and environment profiles, limits and expected output. AgentInstance holds the evolving state, revision, memory references, child IDs, usage and outstanding operations. AgentResult records the terminal outcome, output, evidence, unresolved items and usage. A suspended run retains its instance until it resumes or terminates.
+AgentDefinition describes a reusable role, selected skill versions and embedded execution settings. Assignment records a specific objective, inputs, deliverables and success criteria. The runtime stores both with resolved settings and effective grants as immutable evidence for the run. See [the three artefacts](skills-and-assignments.md).
+
+AgentInstance holds the evolving state, revision, memory references, child IDs, usage and outstanding operations. AgentResult records the terminal outcome, output, evidence, unresolved items and usage. A suspended run retains its instance until it resumes or terminates.
 
 ## Advancing a run
 
