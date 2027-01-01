@@ -4,6 +4,10 @@
 
 A parent commissioning a duplicate-client investigation can ask for business definitions and client lookups. The platform maps those capabilities to approved operations. The same assignment can work across environments with different endpoints.
 
+## Catalogue and runtime
+
+The [catalogue](tool-catalogue.md) indexes metadata. The connection registry resolves provider bindings and the tool registry tracks the operations available to this run. Registering a definition need not initialise a provider. Defer connections until needed for discovery, validation or invocation. Keep dormant grants separate from the active set and pass only relevant active definitions to the model.
+
 ## Two registries
 
 | Component | Question it answers | Example |
@@ -19,7 +23,7 @@ flowchart TB
     Connections -->|Discovered and mapped operations| Registry[Tool registry]
     Registry --> Scope[Run-specific tool set]
     Parent[Assignment and delegation scope] --> Scope
-    Scope -->|Definitions| Context[Context manager]
+    Scope -->|Selected active definitions| Context[Context manager]
     Context --> Model[Model]
     Model -->|Tool request| Executor[Tool executor]
     Scope -->|Allowed operations| Executor

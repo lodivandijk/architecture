@@ -15,6 +15,7 @@ How can one implementation support an ongoing conversation, a short investigatio
 5. [Context manager](components/context-manager.md) and [memory](components/memory.md) explore what the model sees and what the agent retains.
 6. [Data investigation](examples/data-investigation.md) follows one assignment. [Graph integration](graphs/graph-integration.md) shows how to evaluate it.
 7. [ADR-005](decisions/ADR-005-tools-and-business-context.md) covers engineering ownership of tools and the optional business context service. [Tool design](components/tools.md) explains when a workflow calls for a new operation.
+8. [Tool catalogue and progressive activation](components/tool-catalogue.md) describes publishing, discovery and the three expansion policies to test.
 
 ## How to evolve the design
 
@@ -26,6 +27,6 @@ For each feature, capture purpose, behaviour, contracts, an example, failure han
 
 ## Current discussion
 
-The [notebook](components/memory.md) controls which sources stay visible after recent history rolls off. Compare the [six-call walkthrough](../blogs/what-the-agent-sees.md) with the [external tools proposal](components/tools.md). The business context project can decide whether the two catalogues share a graph. The next engineering question is how to package, register and distribute tools across hosts.
+The [notebook](components/memory.md) controls which sources stay visible after recent history rolls off. Compare the [six-call walkthrough](../blogs/what-the-agent-sees.md) with the [external tools proposal](components/tools.md). The business context project can decide whether the two catalogues share a graph. Test parent-managed expansion first and compare it with fixed grants and policy-controlled expansion before choosing a default.
 
 See [Connections and tool registries](components/connections.md) for a worked example of assigning tools to a child. [ADR-002](decisions/ADR-002-agent-processes.md) records the initial Java deployment and parent ownership model. [ADR-003](decisions/ADR-003-runtime-distribution.md) defines the single-JAR distribution. [Execution hosts](components/execution-hosts.md) covers Git configuration, launch options and recovery. Whether hosts preinstall the JAR or fetch an approved release on demand remains open.

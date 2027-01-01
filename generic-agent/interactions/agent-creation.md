@@ -54,6 +54,10 @@ Candidate internal tools include agent.create, agent.list, agent.status, agent.m
 
 A parent can propose named groups alongside individual tools. Resolve groups into explicit operations and record the effective set with the run. A group change must never silently expand a running child's access. See the [registry example](../components/connections.md).
 
+## Changes during a run
+
+A child may activate a dormant tool within its existing grant. A new operation or wider resource scope requires a recorded grant change. Test parent-managed requests first. The [catalogue evaluation](../components/tool-catalogue.md#evaluation-before-choosing-a-default) compares alternatives before we commit to a default.
+
 ## Acceptance
 
 Check that two concurrent submissions produce one child, a child cannot expand its authority by changing instructions, and unresolved findings reach the parent. The [worked example](../examples/data-investigation.md) illustrates the result.

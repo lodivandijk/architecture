@@ -2,7 +2,7 @@
 
 **Exploratory · 1 January 2027**
 
-The generic agent needs to discover what a tool does, how to call it and how to interpret its result. The team maintaining a business catalogue can own its storage, search and release process independently. This proposal uses MCP as the preferred external interface alongside internal tools and API adapters.
+The generic agent needs to discover what a tool does, how to call it and how to interpret its result. The team maintaining a business catalogue can own its storage, search and release process independently. REST and MCP are first-class integrations alongside local tools. The [tool catalogue](tool-catalogue.md) describes how engineers register existing APIs and MCP operations, and how agents select a small working set.
 
 ```mermaid
 flowchart TB
@@ -52,8 +52,8 @@ A parent requests logical capabilities. The following names and configuration ar
 }
 ```
 
-1. Resolve registered endpoints and credentials in the platform. Intersect requested tools with the user's rights, the parent's delegation scope and provider permissions.
-2. Discover the MCP tool list under the effective identity. Map provider names to unique local names. Expose only permitted tools and report missing required operations.
+1. Resolve approved provider references without eagerly opening every connection. Intersect requested tools with the user's rights, the parent's delegation scope and provider permissions.
+2. Resolve selected REST operations from their mappings or discover selected MCP providers under the effective identity. Map provider names to unique local names. Expose only permitted tools and report missing required operations.
 3. Supply a short description, when to use the tool, the input contract and the expected result. Offer detailed examples and limitations through an optional versioned guide.
 4. Validate arguments and recheck access at invocation. Send the call through the appropriate adapter. Capture the result, source identifiers and available provider telemetry. Return evidence to the next model call.
 
