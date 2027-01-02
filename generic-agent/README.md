@@ -4,6 +4,8 @@
 
 How can one implementation support an ongoing conversation, a short investigation and a software build? Each run receives a definition, a place to work and a limited set of tools. Another agent can write that definition.
 
+[Walk through a complete assignment](examples/client-review-lifecycle.md) from an uploaded client register to a weekly report, a user correction and a tested release proposal. The example includes seven Mermaid diagrams.
+
 [Browse all 82 Mermaid diagrams](diagrams/README.md) by topic, including the design alternatives.
 
 ## Reading order
