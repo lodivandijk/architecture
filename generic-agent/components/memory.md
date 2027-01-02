@@ -49,7 +49,7 @@ The notebook might separately contain the hypothesis that a source replay caused
 
 The MVP keeps notebooks assignment-scoped and conversations and generated outputs private to the initiating user. Storage controls apply to every retrieval. Follow the [persistence rules](execution-context.md#persistence-and-retrieval) for sensitive references, caches and revocation.
 
-Candidate operations include listing, searching, reading, recording, revising and archiving entries. Use expected revisions on updates. An agent publishes selected findings to task memory. A harvesting agent could propose a domain rule with evidence, scope and provenance for review. Promotion requires the relevant domain authority.
+Candidate operations include listing, searching, reading, recording, revising and archiving entries. Use expected revisions on updates. An agent publishes selected findings to task memory. The [Context Harvester Agent](context-harvester.md) could propose a domain rule with evidence, scope and provenance for review. Promotion requires the relevant domain authority.
 
 ## Evaluation
 

@@ -19,6 +19,7 @@ How can one implementation support an ongoing conversation, a short investigatio
 7. [ADR-005](decisions/ADR-005-tools-and-business-context.md) covers engineering ownership of tools and the optional business context service. [Tool design](components/tools.md) explains when a workflow calls for a new operation.
 8. [Tool catalogue and progressive activation](components/tool-catalogue.md) describes publishing, discovery and the three expansion policies to test.
 9. [ADR-006](decisions/ADR-006-execution-context-and-access.md) and the [execution context contract](components/execution-context.md) cover inherited identity, lazy credential bindings and user-owned storage.
+10. [Context Harvester Agent](components/context-harvester.md) follows a correction from execution evidence to a reviewed business rule.
 
 ## How to evolve the design
 
