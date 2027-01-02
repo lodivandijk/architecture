@@ -1,6 +1,6 @@
 # Creating an agent
 
-**In development · 1 January 2027**
+**In development · 2 January 2027**
 
 A parent calls the agent tool when it can assign a bounded question. The tool accepts a reusable definition reference or an inline definition together with an assignment. The platform assigns identity and parentage, validates access and persists the resolved run snapshot before dispatch. See [ADR-004](../decisions/ADR-004-skills-and-assignments.md) and the [launch contract](../components/skills-and-assignments.md#assignment-and-delegation).
 
@@ -43,6 +43,8 @@ sequenceDiagram
 The parent can check status, wait, supply additional information or cancel. Repeating a creation request with the same parent and request ID returns the existing run. A changed payload under that ID is a conflict. When shared limits are configured, reserve child budgets atomically so parallel delegation cannot overspend the parent allocation.
 
 ## Ownership and launch
+
+The manager propagates the [trusted execution context](../components/execution-context.md) unchanged to every descendant. The child receives its own run identity and only the credential bindings permitted by its grant. Keep credentials and binding references out of the model-visible creation contract.
 
 Every generic process contains an Agent Manager. The model chooses whether to delegate and proposes the assignment. The immediate parent's manager validates it, persists the child relationship and requests a launch from an authorised execution host. A root process starts through platform bootstrap. Each generation repeats the same pattern.
 

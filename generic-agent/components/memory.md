@@ -1,6 +1,6 @@
 # Memory
 
-**In development · 27 December 2026**
+**In development · 2 January 2027**
 
 A notebook should let a resumed agent identify its current question, what it has established and where to look next. A revised conclusion must remain traceable to its original observations.
 
@@ -46,6 +46,8 @@ Markdown lets an agent organise material according to the task. Typed entries ma
 The notebook might separately contain the hypothesis that a source replay caused duplication. Test it against delivery records before publishing it as a conclusion. When evidence changes, preserve previous revisions and link the correction. The harness records original tool outputs independently.
 
 ## Retrieval and sharing
+
+The MVP keeps notebooks assignment-scoped and conversations and generated outputs private to the initiating user. Storage controls apply to every retrieval. Follow the [persistence rules](execution-context.md#persistence-and-retrieval) for sensitive references, caches and revocation.
 
 Candidate operations include listing, searching, reading, recording, revising and archiving entries. Use expected revisions on updates. An agent publishes selected findings to task memory. A harvesting agent could propose a domain rule with evidence, scope and provenance for review. Promotion requires the relevant domain authority.
 

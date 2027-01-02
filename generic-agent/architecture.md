@@ -1,6 +1,6 @@
 # Generic agent architecture
 
-**In development · 1 January 2027**
+**In development · 2 January 2027**
 
 A chat application can start a User Agent on demand and restore its session from storage. A user supplies an objective. The agent can call tools directly or delegate a bounded question to another instance of the same [generic agent](components/generic-agent.md). Each instance has its own working memory and context.
 
@@ -11,6 +11,10 @@ A chat application can start a User Agent on demand and restore its session from
 ## Tools and business knowledge
 
 Engineers develop reusable tools and skills, adding process-specific controls when needed. A business context service can supply domain knowledge through authorised tools. The same runtime also works with skill references alone. [ADR-005](decisions/ADR-005-tools-and-business-context.md) defines this boundary and the [tool design](components/tools.md) describes how to address capability gaps.
+
+## Identity and storage
+
+The launcher establishes a trusted [execution context](components/execution-context.md) for the root and all descendants. Service identities authenticate connections. Data providers enforce the initiating user's current entitlements through controlled operations. [ADR-006](decisions/ADR-006-execution-context-and-access.md) records the MVP storage boundary.
 
 ## Process ownership
 

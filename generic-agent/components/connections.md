@@ -1,6 +1,6 @@
 # Connecting tools to a generic agent
 
-**Proposed · 1 January 2027**
+**Proposed · 2 January 2027**
 
 A parent commissioning a duplicate-client investigation can ask for business definitions and client lookups. The platform maps those capabilities to approved operations. The same assignment can work across environments with different endpoints.
 
@@ -12,10 +12,10 @@ The [catalogue](tool-catalogue.md) indexes metadata. The connection registry res
 
 | Component | Question it answers | Example |
 |---|---|---|
-| Connection registry | How does this environment reach the provider? | The catalogue uses Streamable HTTP and a delegated identity |
+| Connection registry | How does this environment reach the provider? | The catalogue uses Streamable HTTP and a service identity |
 | Tool registry | Which operation implements this capability? | context.search maps to the catalogue's search operation |
 | Agent manager | Which operations can this run use? | The child can read client records and search definitions |
-| Tool executor | Can this request run now, and under whose identity? | Recheck the child scope and invoke the provider on behalf of the user |
+| Tool executor | Can this request run now, and under whose identity? | Recheck the child scope and bind the initiating user where required |
 
 ```mermaid
 flowchart TB
@@ -52,19 +52,19 @@ connections:
     type: MCP
     transport: STREAMABLE_HTTP
     endpoint: https://context.internal/mcp
-    authentication: corporate-oauth
+    authentication: corporate-service
   snowflake:
     type: MCP
     transport: STREAMABLE_HTTP
     endpoint: ${SNOWFLAKE_MCP_ENDPOINT}
-    authentication: snowflake-oauth
+    authentication: snowflake-service
   clients:
     type: REST
     endpoint: https://client.internal/api
-    authentication: corporate-oauth
+    authentication: corporate-service
 ```
 
-At startup validate the configuration, resolve local beans and prepare client factories. A local MCP client can launch an approved process over standard input and output. HTTP clients can reach local or remote services. Establish identity-dependent sessions and discover tools when the run's identity is known. Reuse transports only where credentials, sessions and provider state stay isolated.
+At startup validate the configuration, resolve local beans and prepare client factories. A local MCP client can launch an approved process over standard input and output. HTTP clients can reach local or remote services. Resolve credentials lazily at the first protected operation, including authenticated discovery when necessary. See [execution context](execution-context.md). Reuse transports only where credentials, sessions and provider state stay isolated.
 
 ## Map operations and groups
 
@@ -83,6 +83,8 @@ tools:
     description: Retrieve one client by its identifier.
     method: GET
     path: "/clients/{clientId}"
+    contextBindings:
+      businessUserId: executionContext.userId
     parameters:
       clientId:
         type: string
@@ -110,7 +112,7 @@ Keep the provider identifier, original operation, guidance, input and output con
 1. Expand both groups and deduplicate the three operations. Intersect them with user entitlements, the parent's delegable scope, platform policy and provider access. Report missing required operations before starting.
 2. Record the effective tool set and contract revisions. Pass descriptions and input schemas to the model. Keep credentials and connection configuration inside the runtime.
 3. The model searches for the current-record rule, reads the approved revision and requests client.get with clientId C002.
-4. Resolve client.get from this run's authorised set. Recheck permissions and validate arguments. Encode C002 as a path segment, call GET /clients/C002 with the run's delegated identity and check the response contract.
+4. Resolve client.get from this run's authorised set. Recheck permissions and validate arguments. Encode C002 as a path segment, call GET /clients/C002 using the service identity and a trusted business user ID binding and check the response contract.
 5. Record the operation, provider, correlation ID, available versions and controlled result reference. Return the observation to the next model call. If the endpoint supplies only a current summary, request supporting history through an authorised capability or report insufficient evidence.
 
 Two agents using the clients connection may act for different users. Scope discovery caches to the relevant identity and permissions. A child can receive narrower access than its parent. Enforce that additional restriction at the executor even when both use the same upstream identity.

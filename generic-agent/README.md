@@ -1,6 +1,6 @@
 # Generic agent
 
-**In development · 1 January 2027**
+**In development · 2 January 2027**
 
 How can one implementation support an ongoing conversation, a short investigation and a software build? Each run receives a definition, a place to work and a limited set of tools. Another agent can write that definition.
 
@@ -16,6 +16,7 @@ How can one implementation support an ongoing conversation, a short investigatio
 6. [Data investigation](examples/data-investigation.md) follows one assignment. [Graph integration](graphs/graph-integration.md) shows how to evaluate it.
 7. [ADR-005](decisions/ADR-005-tools-and-business-context.md) covers engineering ownership of tools and the optional business context service. [Tool design](components/tools.md) explains when a workflow calls for a new operation.
 8. [Tool catalogue and progressive activation](components/tool-catalogue.md) describes publishing, discovery and the three expansion policies to test.
+9. [ADR-006](decisions/ADR-006-execution-context-and-access.md) and the [execution context contract](components/execution-context.md) cover inherited identity, lazy credential bindings and user-owned storage.
 
 ## How to evolve the design
 
